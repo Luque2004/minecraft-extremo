@@ -66,17 +66,6 @@
       "texto": "MRbarno was slain by Caved",
       "segundos": 2529,
       "fecha": "2026-12-23T21:14:57.775Z"
-    },
-    {
-      "id": "s-1798060500488-IsMax_true",
-      "intento": 4,
-      "jugador": "IsMax_true",
-      "clave": "death.attack.mob",
-      "quien": "many_monsters:caved",
-      "quienNombre": "Caved",
-      "texto": "IsMax_true was slain by Caved",
-      "segundos": 2532,
-      "fecha": "2026-12-23T21:15:00.488Z"
     }
   ]
 }
