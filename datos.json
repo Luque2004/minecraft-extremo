@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T18:25:19.285918Z",
+  "actualizado": "2026-12-23T18:28:51.692Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -10,11 +10,15 @@
     },
     {
       "nombre": "Barno",
-      "juego": []
+      "juego": [
+        "MRbarno"
+      ]
     },
     {
       "nombre": "Miauipro",
-      "juego": []
+      "juego": [
+        "miauipro"
+      ]
     }
   ],
   "servidor": {
