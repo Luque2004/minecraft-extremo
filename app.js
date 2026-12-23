@@ -56,7 +56,7 @@ function pintarDesconocidos() {
 }
 
 const LLEVA = [
-  ['segundos', 'Tiempo jugado', 'reloj', duracion], ['mobs', 'Mobs matados', 'calavera', entero], ['bloques', 'Bloques picados', 'pico', entero], ['objetos', 'Objetos fabricados', 'martillo', entero],
+  ['segundos', 'Tiempo jugado', 'reloj', duracion], ['mobs', 'Mobs matados', 'calavera', entero], ['bloques', 'Bloques picados', 'pico', entero], ['objetos', 'Objetos fabricados', 'martillo', entero], ['recogidos', 'Objetos recogidos', 'cofre', n => n === null ? '–' : entero(n)],
   ['metros', 'Distancia a pie', 'bota', distancia], ['hecho', 'Daño hecho', 'espada', corazones, true], ['recibido', 'Daño recibido', 'escudo', corazones, true], ['saltos', 'Saltos', 'salto', entero],
 ];
 const pegado = t => t.replace(/(\d) (?=[a-z])/g, '$1\u00a0'); // si no cabe, que se parta «1 h / 23 min» y no «1 h 23 / min»
@@ -68,7 +68,7 @@ function pintarLleva() {
   if (!lleva) return;
   $('h-lleva').textContent = `Qué llevamos en el intento ${lleva.intento}`;
   $('lleva').innerHTML = `<thead><tr><td></td>${lleva.filas.map(f => `<th scope="col" style="width:${72 / lleva.filas.length}%"><i class="punto" style="--c:${f.color}"></i>${esc(f.nombre)}</th>`).join('')}</tr></thead><tbody>${
-    LLEVA.map(([que, nombre, icono, decir, deVida]) => `<tr><th scope="row"><span>${dibujo(icono)}${nombre}</span></th>${
+    LLEVA.filter(([que]) => que !== 'recogidos' || lleva.conRecogidos).map(([que, nombre, icono, decir, deVida]) => `<tr><th scope="row"><span>${dibujo(icono)}${nombre}</span></th>${
       lleva.filas.map(f => `<td class="n${deVida ? ' vida' : ''}${f.lleva[que] ? '' : ' cero'}">${pegado(decir(f.lleva[que]))}${deVida ? CORAZON : ''}</td>`).join('')}</tr>`).join('')}</tbody>`;
   decirCuando();
 }

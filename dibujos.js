@@ -17,6 +17,7 @@ const PIXEL = {
   reloj: ['..aaaa..', '.abbbba.', 'abbcbbba', 'abbcbbba', 'abbcccba', 'abbbbbba', '.abbbba.', '..aaaa..'],
   pico: ['.aaaaa..', '....caa.', '...c.aa.', '..c...a.', '.c....a.', 'c.......', '........', '........'],
   martillo: ['.aaaaa..', '.aaaaaa.', '.aaaaa..', '...c....', '...c....', '...c....', '...c....', '...c....'],
+  cofre: ['.aaaaaa.', 'aaaaaaaa', 'aaaaaaaa', 'bbbccbbb', 'aaaccaaa', 'aaaaaaaa', 'aaaaaaaa', 'bbbbbbbb'],
   bota: ['..aaa...', '..aaa...', '..bbb...', '..aaa...', '..aaaa..', '..aaaaaa', '..aaaaaa', '..cccccc'],
   corazon: ['.aa..aa.', 'abbaaaaa', 'abaaaaaa', 'aaaaaaaa', '.aaaaaa.', '..aaaa..', '...aa...', '........'],
   escudo: ['aaaaaaaa', 'abbccbba', 'abbccbba', 'acccccca', 'abbccbba', '.abccba.', '..acca..', '...aa...'],
@@ -29,7 +30,7 @@ const TONOS = {
   fuego: ['#ff7a33', '#ffd76a'], agua: ['#63b7f0', '#d3efff'], explosion: ['#ff8a3d', '#fff0b8'], calavera: ['#ece6d8'],
   jugador: ['#f0c9a0', '#7a4b2c'], hambre: ['#c9793c', '#eab07a', '#efe8da'], rayo: ['#ffe45c'], bloque: ['#8d8a90', '#5f5c63'],
   pincho: ['#8fbf52', '', '#d9c48a'], reloj: ['#e0b93c', '#f6efe2', '#3a2418'], pico: ['#7fd6cf', '', '#b98a55'], martillo: ['#c3bfca', '', '#b98a55'],
-  bota: ['#a8703f', '#e6c193', '#5f3b20'], corazon: ['#e8453c', '#ffb3a8'], escudo: ['#8b6338', '#c0905a', '#c3bfca'], salto: ['#a5e05a', '#8a6547'], lapiz: ['currentColor', 'currentColor'], basura: ['currentColor'],
+  cofre: ['#b9803f', '#5f3b20', '#e8edf0'], bota: ['#a8703f', '#e6c193', '#5f3b20'], corazon: ['#e8453c', '#ffb3a8'], escudo: ['#8b6338', '#c0905a', '#c3bfca'], salto: ['#a5e05a', '#8a6547'], lapiz: ['currentColor', 'currentColor'], basura: ['currentColor'],
 };
 
 export function dibujo(nombre, colores = TONOS[nombre], clase = '') {

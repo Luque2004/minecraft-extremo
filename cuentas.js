@@ -44,7 +44,7 @@ export function contar(datos) {
   };
 }
 
-export const APARTADOS = ['segundos', 'mobs', 'bloques', 'objetos', 'metros', 'hecho', 'recibido', 'saltos'];
+export const APARTADOS = ['segundos', 'mobs', 'bloques', 'objetos', 'recogidos', 'metros', 'hecho', 'recibido', 'saltos'];
 
 /** Lo que lleva cada uno en el intento actual. Si lo último que mandó el servidor es de un intento que ya acabó, todos a cero. */
 export function estadisticas(cuentas, e) {
@@ -55,9 +55,10 @@ export function estadisticas(cuentas, e) {
     const j = cuentas.buscar(nick);
     let f = filas.find(x => x.nombre === (j?.nombre ?? nick));
     if (!f) filas.push(f = { nombre: nick, color: j?.color || '#c9c4cf', lleva: nadie(), desconocido: true });
-    for (const a of APARTADOS) f.lleva[a] += Number.isFinite(suyo?.[a]) && suyo[a] > 0 ? suyo[a] : 0; // si uno juega con dos cuentas, se suman
+    if (suyo && !('recogidos' in suyo)) f.lleva.recogidos = null; // lo apuntó una versión del mod que aún no los contaba
+    for (const a of APARTADOS) if (f.lleva[a] !== null) f.lleva[a] += Number.isFinite(suyo?.[a]) && suyo[a] > 0 ? suyo[a] : 0; // si uno juega con dos cuentas, se suman
   }
-  return { intento: Math.max(e.intento, cuentas.actual), aTiempo, cuando: Date.parse(e.actualizado) || 0, filas };
+  return { intento: Math.max(e.intento, cuentas.actual), aTiempo, conRecogidos: e.version >= 2, cuando: Date.parse(e.actualizado) || 0, filas };
 }
 
 /** Los intentos del último al primero, juntando los que no tienen ninguna muerte apuntada. */
