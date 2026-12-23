@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nuestro Minecraft extremo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Las muertes, los intentos y el récord de tres amigos en Minecraft extremo.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#4a0c18">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="escena">
+  <canvas id="cielo" aria-hidden="true"></canvas>
+  <div class="titulo">
+    <h1>Nuestro Minecraft extremo</h1>
+    <p>Si muere uno, se acaba el mundo y empezamos todos de cero.</p>
+  </div>
+  <section id="tumbas" class="tumbas" aria-label="Muertes de cada uno"></section>
+</header>
+
+<div class="hierba" aria-hidden="true"></div>
+
+<main>
+  <section class="tierra" aria-label="Resumen">
+    <div class="ancho">
+      <div id="fichas" class="tumbas fichas"></div>
+      <p id="aviso" class="aviso" role="status" hidden></p>
+      <div id="desconocidos"></div>
+      <div id="carteles" class="carteles"></div>
+      <section id="s-lleva" class="lleva" aria-labelledby="h-lleva" hidden>
+        <h2 id="h-lleva"></h2>
+        <div class="corre"><table id="lleva"></table></div>
+        <p id="lleva-cuando"></p>
+      </section>
+    </div>
+  </section>
+
+  <section class="piedra" aria-labelledby="h-intentos">
+    <div class="ancho">
+      <div class="cabeza">
+        <h2 id="h-intentos">Intentos</h2>
+        <button id="apuntar" class="boton fuerte" type="button" hidden>Apuntar una muerte</button>
+      </div>
+      <div id="filtros" class="filtros" role="group" aria-label="Ver las muertes de"></div>
+      <ol id="intentos" class="intentos"></ol>
+      <button id="mas" class="boton" type="button" hidden></button>
+    </div>
+  </section>
+
+  <section class="honda" id="s-causas" aria-labelledby="h-causas" hidden>
+    <div class="ancho">
+      <h2 id="h-causas">De qué morimos</h2>
+      <div id="causas" class="causas"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="fondo">
+  <div class="ancho">
+    <div class="pie">
+      <button id="abrir-clave" class="boton" type="button">Quiero apuntar yo</button>
+      <button id="abrir-nombres" class="boton" type="button" hidden>Nombres</button>
+      <button id="salir" class="boton" type="button" hidden>Dejar de apuntar aquí</button>
+    </div>
+    <p>Una web entre amigos. No tiene nada que ver con Mojang ni con Microsoft.</p>
+  </div>
+</footer>
+
+<dialog id="d-muerte" aria-labelledby="t-muerte">
+  <form id="f-muerte" method="dialog" novalidate>
+    <h2 id="t-muerte">Apuntar una muerte</h2>
+    <fieldset>
+      <legend id="l-quien">¿Quién ha muerto?</legend>
+      <div id="quien" class="opciones"></div>
+    </fieldset>
+    <label for="causa">¿De qué?</label>
+    <input id="causa" type="text" list="sugerencias" maxlength="60" autocomplete="off" placeholder="Creeper, caída, lava…">
+    <datalist id="sugerencias"></datalist>
+    <div class="dos">
+      <div><label for="intento">Intento</label><input id="intento" type="number" inputmode="numeric" min="1" max="99999" step="1"></div>
+      <div><label for="dia">Día</label><input id="dia" type="date"></div>
+    </div>
+    <fieldset>
+      <legend>¿Cuánto duró el intento? (si lo sabes)</legend>
+      <div class="dos">
+        <div class="con"><input id="horas" type="number" inputmode="numeric" min="0" max="999" step="1" aria-label="Horas"><span>h</span></div>
+        <div class="con"><input id="minutos" type="number" inputmode="numeric" min="0" max="59" step="1" aria-label="Minutos"><span>min</span></div>
+      </div>
+    </fieldset>
+    <p class="error" role="alert"></p>
+    <div class="botones">
+      <button class="boton" type="button" data-cerrar>Cancelar</button>
+      <button class="boton fuerte" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-borrar" aria-labelledby="t-borrar">
+  <form id="f-borrar" method="dialog">
+    <h2 id="t-borrar">¿Borrar esta muerte?</h2>
+    <p id="que-borro"></p>
+    <p class="error" role="alert"></p>
+    <div class="botones">
+      <button class="boton" type="button" data-cerrar>No, dejarla</button>
+      <button class="boton peligro" type="submit">Sí, borrar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-nombres" aria-labelledby="t-nombres">
+  <form id="f-nombres" method="dialog" novalidate>
+    <h2 id="t-nombres">Nombres</h2>
+    <p>A la izquierda, cómo sale en la web. A la derecha, cómo se llama dentro de Minecraft, para que el servidor sepa quién es.</p>
+    <div id="nombres"></div>
+    <p class="error" role="alert"></p>
+    <div class="botones">
+      <button class="boton" type="button" data-cerrar>Cancelar</button>
+      <button class="boton fuerte" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="d-clave" aria-labelledby="t-clave">
+  <form id="f-clave" method="dialog" novalidate>
+    <h2 id="t-clave">Apuntar desde aquí</h2>
+    <p>Las muertes las apunta solo el servidor. Esto es para corregir o añadir alguna a mano, y hace falta la clave de GitHub del dueño de la web.</p>
+    <label for="clave">Clave</label>
+    <input id="clave" type="password" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <p class="nota">¿No tienes clave y la web es tuya? <a href="https://github.com/settings/personal-access-tokens/new?name=Web+Minecraft+extremo&amp;contents=write&amp;expires_in=366" target="_blank" rel="noopener">Créala en GitHub</a>: en «Repository access» elige «Only select repositories» y marca solo el de esta web.</p>
+    <p class="nota">Se queda guardada solo en este navegador. No la pongas en un ordenador que no sea tuyo.</p>
+    <p class="error" role="alert"></p>
+    <div class="botones">
+      <button class="boton" type="button" data-cerrar>Cancelar</button>
+      <button class="boton fuerte" type="submit">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

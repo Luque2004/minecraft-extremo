@@ -1,0 +1,11 @@
+{
+ "version": 1,
+ "actualizado": "",
+ "jugadores": [
+  { "nombre": "Max", "juego": ["IsMax_true"] },
+  { "nombre": "Barno", "juego": [] },
+  { "nombre": "Miauipro", "juego": [] }
+ ],
+ "servidor": null,
+ "muertes": []
+}
