@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T18:32:23.983409Z",
+  "actualizado": "2026-12-23T18:34:52.213Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -21,21 +21,6 @@
       ]
     }
   ],
-  "servidor": {
-    "intento": 1,
-    "fecha": "2026-12-23T18:32:23.983288Z"
-  },
-  "muertes": [
-    {
-      "id": "s-1798050315897-MRbarno",
-      "intento": 5,
-      "jugador": "MRbarno",
-      "clave": "death.attack.genericKill",
-      "quien": "",
-      "quienNombre": "",
-      "texto": "MRbarno was killed",
-      "segundos": 716,
-      "fecha": "2026-12-23T18:25:15.897Z"
-    }
-  ]
+  "servidor": null,
+  "muertes": []
 }
