@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T18:34:52.213Z",
+  "actualizado": "2026-12-23T19:59:21.277453Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -22,5 +22,17 @@
     }
   ],
   "servidor": null,
-  "muertes": []
+  "muertes": [
+    {
+      "id": "s-1798055957948-miauipro",
+      "intento": 1,
+      "jugador": "miauipro",
+      "clave": "death.attack.arrow",
+      "quien": "minecraft:skeleton",
+      "quienNombre": "Skeleton",
+      "texto": "miauipro was shot by Skeleton",
+      "segundos": 2242,
+      "fecha": "2026-12-23T19:59:17.948Z"
+    }
+  ]
 }
