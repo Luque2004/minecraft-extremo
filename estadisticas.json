@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T18:24:22.286087Z",
-  "intento": 5,
+  "actualizado": "2026-12-23T18:25:26.327850Z",
+  "intento": 6,
   "jugadores": {
     "MRbarno": {
-      "segundos": 75,
+      "segundos": 3,
       "mobs": 0,
-      "bloques": 1,
+      "bloques": 0,
       "objetos": 0,
-      "metros": 8,
-      "hecho": 0.5,
+      "metros": 0,
+      "hecho": 0.0,
       "recibido": 0.0,
-      "saltos": 2
+      "saltos": 0
     }
   }
 }
