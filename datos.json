@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T21:34:54.586300Z",
+  "actualizado": "2026-12-23T21:49:17.674768Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -88,6 +88,17 @@
       "texto": "MRbarno fell from a high place",
       "segundos": 151,
       "fecha": "2026-12-23T21:34:51.227Z"
+    },
+    {
+      "id": "s-1798062554232-miauipro",
+      "intento": 7,
+      "jugador": "miauipro",
+      "clave": "death.attack.stalagmite.player",
+      "quien": "",
+      "quienNombre": "",
+      "texto": "miauipro was impaled on a stalagmite while fighting Skeleton",
+      "segundos": 835,
+      "fecha": "2026-12-23T21:49:14.232Z"
     }
   ]
 }
