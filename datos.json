@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T20:32:44.348564Z",
+  "actualizado": "2026-12-23T21:15:01.142279Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -55,6 +55,28 @@
       "texto": "MRbarno was slain by Tiger",
       "segundos": 405,
       "fecha": "2026-12-23T20:32:41.039Z"
+    },
+    {
+      "id": "s-1798060497775-MRbarno",
+      "intento": 4,
+      "jugador": "MRbarno",
+      "clave": "death.attack.mob",
+      "quien": "many_monsters:caved",
+      "quienNombre": "Caved",
+      "texto": "MRbarno was slain by Caved",
+      "segundos": 2529,
+      "fecha": "2026-12-23T21:14:57.775Z"
+    },
+    {
+      "id": "s-1798060500488-IsMax_true",
+      "intento": 4,
+      "jugador": "IsMax_true",
+      "clave": "death.attack.mob",
+      "quien": "many_monsters:caved",
+      "quienNombre": "Caved",
+      "texto": "IsMax_true was slain by Caved",
+      "segundos": 2532,
+      "fecha": "2026-12-23T21:15:00.488Z"
     }
   ]
 }
