@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T21:15:01.142279Z",
+  "actualizado": "2026-12-23T21:32:16.296773Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -66,6 +66,17 @@
       "texto": "MRbarno was slain by Caved",
       "segundos": 2529,
       "fecha": "2026-12-23T21:14:57.775Z"
+    },
+    {
+      "id": "s-1798061533032-MRbarno",
+      "intento": 5,
+      "jugador": "MRbarno",
+      "clave": "death.attack.mob",
+      "quien": "naturalist:great_white_shark",
+      "quienNombre": "Great White Shark",
+      "texto": "MRbarno was slain by Great White Shark",
+      "segundos": 1028,
+      "fecha": "2026-12-23T21:32:13.032Z"
     }
   ]
 }
