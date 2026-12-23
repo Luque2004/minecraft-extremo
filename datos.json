@@ -1,11 +1,25 @@
 {
- "version": 1,
- "actualizado": "",
- "jugadores": [
-  { "nombre": "Max", "juego": ["IsMax_true"] },
-  { "nombre": "Barno", "juego": [] },
-  { "nombre": "Miauipro", "juego": [] }
- ],
- "servidor": null,
- "muertes": []
+  "version": 1,
+  "actualizado": "2026-12-23T18:16:12.062042Z",
+  "jugadores": [
+    {
+      "nombre": "Max",
+      "juego": [
+        "IsMax_true"
+      ]
+    },
+    {
+      "nombre": "Barno",
+      "juego": []
+    },
+    {
+      "nombre": "Miauipro",
+      "juego": []
+    }
+  ],
+  "servidor": {
+    "intento": 5,
+    "fecha": "2026-12-23T18:16:12.061969Z"
+  },
+  "muertes": []
 }
