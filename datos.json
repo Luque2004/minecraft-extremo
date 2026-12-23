@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T21:32:16.296773Z",
+  "actualizado": "2026-12-23T21:34:54.586300Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -77,6 +77,17 @@
       "texto": "MRbarno was slain by Great White Shark",
       "segundos": 1028,
       "fecha": "2026-12-23T21:32:13.032Z"
+    },
+    {
+      "id": "s-1798061691227-MRbarno",
+      "intento": 6,
+      "jugador": "MRbarno",
+      "clave": "death.fell.accident.generic",
+      "quien": "",
+      "quienNombre": "",
+      "texto": "MRbarno fell from a high place",
+      "segundos": 151,
+      "fecha": "2026-12-23T21:34:51.227Z"
     }
   ]
 }
