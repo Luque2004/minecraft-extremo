@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-25T21:39:53.969190Z",
+  "actualizado": "2026-12-25T21:59:51.413960Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -110,6 +110,17 @@
       "texto": "IsMax_true was slain by Bear",
       "segundos": 666,
       "fecha": "2026-12-25T21:39:50.572Z"
+    },
+    {
+      "id": "s-1798235988011-MRbarno",
+      "intento": 9,
+      "jugador": "MRbarno",
+      "clave": "death.attack.mob",
+      "quien": "many_monsters:caved",
+      "quienNombre": "Caved",
+      "texto": "MRbarno was slain by Caved",
+      "segundos": 1190,
+      "fecha": "2026-12-25T21:59:48.011Z"
     }
   ]
 }
