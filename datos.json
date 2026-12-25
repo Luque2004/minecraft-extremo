@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-23T21:49:17.674768Z",
+  "actualizado": "2026-12-25T21:39:53.969190Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -99,6 +99,17 @@
       "texto": "miauipro was impaled on a stalagmite while fighting Skeleton",
       "segundos": 835,
       "fecha": "2026-12-23T21:49:14.232Z"
+    },
+    {
+      "id": "s-1798234790572-IsMax_true",
+      "intento": 8,
+      "jugador": "IsMax_true",
+      "clave": "death.attack.mob",
+      "quien": "naturalist:bear",
+      "quienNombre": "Bear",
+      "texto": "IsMax_true was slain by Bear",
+      "segundos": 666,
+      "fecha": "2026-12-25T21:39:50.572Z"
     }
   ]
 }
