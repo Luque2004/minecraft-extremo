@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-25T21:59:51.413960Z",
+  "actualizado": "2026-12-25T22:06:20.472527Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -121,6 +121,17 @@
       "texto": "MRbarno was slain by Caved",
       "segundos": 1190,
       "fecha": "2026-12-25T21:59:48.011Z"
+    },
+    {
+      "id": "s-1798236377207-MRbarno",
+      "intento": 10,
+      "jugador": "MRbarno",
+      "clave": "death.attack.mob",
+      "quien": "many_monsters:skeleton_wolf",
+      "quienNombre": "Skeleton Wolf",
+      "texto": "MRbarno was slain by Skeleton Wolf",
+      "segundos": 382,
+      "fecha": "2026-12-25T22:06:17.207Z"
     }
   ]
 }
