@@ -1,37 +1,37 @@
 {
   "version": 1,
-  "actualizado": "2026-12-25T23:00:49.912109Z",
+  "actualizado": "2026-12-25T23:05:49.914402Z",
   "intento": 11,
   "jugadores": {
     "miauipro": {
-      "segundos": 3201,
+      "segundos": 3501,
       "mobs": 18,
-      "bloques": 369,
+      "bloques": 370,
       "objetos": 143,
-      "metros": 2085,
+      "metros": 2094,
       "hecho": 181.6,
       "recibido": 42.4,
-      "saltos": 1283
+      "saltos": 1286
     },
     "IsMax_true": {
-      "segundos": 3265,
+      "segundos": 3565,
       "mobs": 22,
-      "bloques": 445,
+      "bloques": 477,
       "objetos": 406,
-      "metros": 2445,
+      "metros": 2785,
       "hecho": 171.8,
-      "recibido": 36.9,
-      "saltos": 1458
+      "recibido": 38.4,
+      "saltos": 1695
     },
     "MRbarno": {
-      "segundos": 3265,
+      "segundos": 3565,
       "mobs": 23,
       "bloques": 348,
       "objetos": 191,
-      "metros": 2282,
+      "metros": 2641,
       "hecho": 199.8,
-      "recibido": 43.7,
-      "saltos": 1964
+      "recibido": 46.7,
+      "saltos": 2349
     }
   }
 }
