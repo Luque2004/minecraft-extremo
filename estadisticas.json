@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-25T23:12:59.165080Z",
+  "actualizado": "2026-12-26T18:28:30.552356Z",
   "intento": 11,
   "jugadores": {
     "miauipro": {
@@ -24,14 +24,14 @@
       "saltos": 1982
     },
     "MRbarno": {
-      "segundos": 3992,
+      "segundos": 4005,
       "mobs": 23,
       "bloques": 356,
       "objetos": 191,
-      "metros": 3121,
+      "metros": 3130,
       "hecho": 199.8,
-      "recibido": 52.7,
-      "saltos": 2774
+      "recibido": 53.2,
+      "saltos": 2776
     }
   },
   "anteriores": {
