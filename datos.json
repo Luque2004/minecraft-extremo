@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-26T18:49:35.110863Z",
+  "actualizado": "2026-12-26T18:56:32.124761Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -143,6 +143,17 @@
       "texto": "MRbarno was slain by Warden",
       "segundos": 5398,
       "fecha": "2026-12-26T18:49:31.801Z"
+    },
+    {
+      "id": "s-1798311388457-miauipro",
+      "intento": 12,
+      "jugador": "miauipro",
+      "clave": "death.attack.arrow",
+      "quien": "minecraft:skeleton",
+      "quienNombre": "Skeleton",
+      "texto": "miauipro was shot by Skeleton",
+      "segundos": 409,
+      "fecha": "2026-12-26T18:56:28.457Z"
     }
   ]
 }
