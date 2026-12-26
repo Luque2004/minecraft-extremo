@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-25T22:06:20.472527Z",
+  "actualizado": "2026-12-26T18:49:35.110863Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -132,6 +132,17 @@
       "texto": "MRbarno was slain by Skeleton Wolf",
       "segundos": 382,
       "fecha": "2026-12-25T22:06:17.207Z"
+    },
+    {
+      "id": "s-1798310971801-MRbarno",
+      "intento": 11,
+      "jugador": "MRbarno",
+      "clave": "death.attack.mob",
+      "quien": "minecraft:warden",
+      "quienNombre": "Warden",
+      "texto": "MRbarno was slain by Warden",
+      "segundos": 5398,
+      "fecha": "2026-12-26T18:49:31.801Z"
     }
   ]
 }
