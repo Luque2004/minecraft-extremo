@@ -1,4 +1,4 @@
-import { contar, conHuecos, estadisticas, duracion, fecha, distancia, corazones, entero, hace } from './cuentas.js';
+import { contar, conHuecos, estadisticas, totales, duracion, fecha, distancia, corazones, entero, hace } from './cuentas.js';
 import { SUGERENCIAS } from './causas.js';
 import { dibujo, flor, ponerTexturas, pintarCielo } from './dibujos.js';
 import { leer, leerEstadisticas, guardar, probarClave, leerClave, ponerClave, repo } from './almacen.js';
@@ -10,7 +10,7 @@ const juntos = new Intl.ListFormat('es');
 const murieron = t => { const q = [...new Set(t.muertes.map(m => m.j.nombre))]; return `${q.length > 1 ? 'murieron' : 'murió'} ${esc(juntos.format(q))}`; };
 const DE_GOLPE = 40, MAX_FLORES = 18;
 
-let datos = null, c = null, enVivo = null, lleva = null, filtro = null, todos = false, edita = !!leerClave(), huella = '', antes = null, tocando = null;
+let datos = null, c = null, enVivo = null, lleva = null, suma = null, filtro = null, todos = false, edita = !!leerClave(), huella = '', antes = null, tocando = null;
 
 // ------------------------------------------------------------ pintar
 
@@ -40,6 +40,7 @@ function pintar() {
     <div class="cartel"><h2>Entre todos</h2><span class="n">${veces(c.total, 'muerte', 'muertes')}</span><p>${c.total ? `En ${veces(c.intentos.length, 'intento', 'intentos')}` : 'A ver cuánto dura el cero'}</p></div>`;
 
   pintarLleva();
+  pintarTotal();
   pintarDesconocidos();
   pintarFiltros();
   pintarIntentos();
@@ -49,7 +50,7 @@ function pintar() {
 }
 
 function pintarDesconocidos() {
-  const raros = edita ? [...new Set([...c.jugadores, ...(lleva?.filas || [])].filter(j => j.desconocido).map(j => j.nombre))] : [];
+  const raros = edita ? [...new Set([...c.jugadores, ...(lleva?.filas || []), ...(suma?.filas || [])].filter(j => j.desconocido).map(j => j.nombre))] : [];
   $('desconocidos').innerHTML = raros.map(r => `<div class="pregunta"><p>El servidor ha apuntado a <b>${esc(r)}</b>. ¿Quién es?</p>
     ${c.jugadores.filter(j => !j.desconocido).map(j => `<button class="boton" type="button" data-es="${esc(j.nombre)}" data-nick="${esc(r)}">${esc(j.nombre)}</button>`).join('')}
     <button class="boton" type="button" data-es="" data-nick="${esc(r)}">Otra persona</button></div>`).join('');
@@ -62,15 +63,34 @@ const LLEVA = [
 const pegado = t => t.replace(/(\d) (?=[a-z])/g, '$1\u00a0'); // si no cabe, que se parta «1 h / 23 min» y no «1 h 23 / min»
 const CORAZON = `${dibujo('corazon')}<span class="oculto">corazones</span>`;
 
+/** Una columna por jugador y, si se piden, la de todos juntos. */
+function tabla({ filas, todos, conRecogidos }) {
+  const columnas = [...filas, ...(todos ? [{ nombre: 'Todos', lleva: todos, junta: true }] : [])];
+  return `<thead role="rowgroup"><tr role="row"><td role="cell"></td>${columnas.map(f => `<th scope="col" role="columnheader"${f.junta ? ' class="junta"' : ''} style="width:${72 / columnas.length}%">${f.junta ? '' : `<i class="punto" style="--c:${f.color}"></i>`}${esc(f.nombre)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${
+    LLEVA.filter(([que]) => que !== 'recogidos' || conRecogidos).map(([que, nombre, icono, decir, deVida]) => `<tr role="row"><th scope="row" role="rowheader"><span>${dibujo(icono)}${nombre}</span></th>${
+      columnas.map(f => `<td role="cell" class="n${deVida ? ' vida' : ''}${f.lleva[que] ? '' : ' cero'}${f.junta ? ' junta' : ''}">${pegado(decir(f.lleva[que]))}${deVida ? CORAZON : ''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+
 function pintarLleva() {
   lleva = estadisticas(c, enVivo);
   $('s-lleva').hidden = !lleva;
   if (!lleva) return;
   $('h-lleva').textContent = `Qué llevamos en el intento ${lleva.intento}`;
-  $('lleva').innerHTML = `<thead><tr><td></td>${lleva.filas.map(f => `<th scope="col" style="width:${72 / lleva.filas.length}%"><i class="punto" style="--c:${f.color}"></i>${esc(f.nombre)}</th>`).join('')}</tr></thead><tbody>${
-    LLEVA.filter(([que]) => que !== 'recogidos' || lleva.conRecogidos).map(([que, nombre, icono, decir, deVida]) => `<tr><th scope="row"><span>${dibujo(icono)}${nombre}</span></th>${
-      lleva.filas.map(f => `<td class="n${deVida ? ' vida' : ''}${f.lleva[que] ? '' : ' cero'}">${pegado(decir(f.lleva[que]))}${deVida ? CORAZON : ''}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('lleva').innerHTML = tabla(lleva);
   decirCuando();
+}
+
+const cuales = n => `${n.length === 1 ? 'del intento' : 'de los intentos'} ${juntos.format(n.map(String))}`;
+function pintarTotal() {
+  suma = totales(c, enVivo);
+  $('s-total').hidden = !suma;
+  if (!suma) return;
+  $('total').innerHTML = tabla(suma);
+  $('total').style.setProperty('--n', suma.filas.length);
+  const { acabados: n, faltan, sinRecogidos } = suma;
+  $('total-nota').textContent = [`${n === 1 ? 'El intento ya acabado' : `Los ${n} intentos acabados`} más lo que llevamos de este. Aquí nada vuelve a cero.`,
+    faltan.length && (faltan.length > 5 ? `Faltan ${faltan.length} intentos que el servidor no ha mandado.` : `Falta lo ${cuales(faltan)}: el servidor no lo ha mandado.`),
+    suma.conRecogidos && sinRecogidos.length && (sinRecogidos.length > 5 ? `De ${sinRecogidos.length} intentos no sabemos los objetos recogidos.` : `Los objetos recogidos ${cuales(sinRecogidos)} no se contaron.`)].filter(Boolean).join(' ');
 }
 
 function decirCuando() {

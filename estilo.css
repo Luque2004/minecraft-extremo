@@ -78,6 +78,7 @@ section.tierra, section.piedra, section.honda, .fondo { padding: clamp(32px, 5vw
 .lleva tbody th span { display: flex; align-items: center; gap: 12px; }
 .lleva td.n { position: relative; font-size: 30px; line-height: 1; white-space: nowrap; }
 .lleva td .px { display: inline-block; width: 18px; margin-left: 7px; vertical-align: -1px; }
+.lleva .junta { color: var(--sol); }
 .lleva .cero { color: #a8988a; }
 .lleva .cero .px { opacity: .5; }
 .lleva > p { margin-top: 12px; font-size: 14px; color: #d9c6b4; }
@@ -174,5 +175,16 @@ input::placeholder { color: #97929f; }
   .lleva td.n { font-size: 24px; white-space: normal; }
   .lleva td.vida { white-space: nowrap; }
   .lleva td .px { width: 14px; margin-left: 4px; }
+}
+/* con una columna más no cabe en un móvil: lo de todos sube junto al nombre de la fila, y debajo va cada uno */
+@media (max-width: 760px) {
+  .lleva .con-junta, .con-junta thead, .con-junta tbody { display: block; }
+  .con-junta tr { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: baseline; padding-block: 9px 7px; }
+  .con-junta thead tr { padding-top: 0; }
+  .con-junta thead th { overflow: hidden; text-overflow: ellipsis; }
+  .lleva .con-junta :is(th, td) { width: auto !important; padding: 0 0 0 8px; }
+  .lleva .con-junta :is(tbody th, thead td) { grid-area: 1 / 1 / auto / -2; padding-left: 0; font-size: 15px; }
+  .con-junta .junta { grid-area: 1 / -2 / auto / -1; }
+  .con-junta td.n:not(.junta) { padding-top: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }

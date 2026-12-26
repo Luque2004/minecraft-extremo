@@ -46,19 +46,54 @@ export function contar(datos) {
 
 export const APARTADOS = ['segundos', 'mobs', 'bloques', 'objetos', 'recogidos', 'metros', 'hecho', 'recibido', 'saltos'];
 
-/** Lo que lleva cada uno en el intento actual. Si lo último que mandó el servidor es de un intento que ya acabó, todos a cero. */
-export function estadisticas(cuentas, e) {
-  if (!e || !Number.isInteger(e.intento) || !e.jugadores || typeof e.jugadores !== 'object') return null;
-  const aTiempo = e.intento >= cuentas.actual, nadie = () => Object.fromEntries(APARTADOS.map(a => [a, 0]));
+const esObjeto = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+
+/** Una fila por jugador, a cero, y la manera de sumarle lo que apuntó el servidor con el nombre que usa en el juego. */
+function filasDe(cuentas) {
+  const nadie = () => Object.fromEntries(APARTADOS.map(a => [a, 0]));
   const filas = cuentas.jugadores.filter(j => !j.desconocido).map(j => ({ nombre: j.nombre, color: j.color, lleva: nadie() }));
-  if (aTiempo) for (const [nick, suyo] of Object.entries(e.jugadores)) {
+  const de = nick => {
     const j = cuentas.buscar(nick);
     let f = filas.find(x => x.nombre === (j?.nombre ?? nick));
     if (!f) filas.push(f = { nombre: nick, color: j?.color || '#c9c4cf', lleva: nadie(), desconocido: true });
+    return f;
+  };
+  const sumar = (f, suyo) => { for (const a of APARTADOS) if (f.lleva[a] !== null && Number.isFinite(suyo?.[a]) && suyo[a] > 0) f.lleva[a] += suyo[a]; }; // si uno juega con dos cuentas, se suman
+  return { filas, de, sumar };
+}
+
+/** Lo que lleva cada uno en el intento actual. Si lo último que mandó el servidor es de un intento que ya acabó, todos a cero. */
+export function estadisticas(cuentas, e) {
+  if (!e || !Number.isInteger(e.intento) || !e.jugadores || typeof e.jugadores !== 'object') return null;
+  const aTiempo = e.intento >= cuentas.actual, { filas, de, sumar } = filasDe(cuentas);
+  if (aTiempo) for (const [nick, suyo] of Object.entries(e.jugadores)) {
+    const f = de(nick);
     if (suyo && !('recogidos' in suyo)) f.lleva.recogidos = null; // lo apuntó una versión del mod que aún no los contaba
-    for (const a of APARTADOS) if (f.lleva[a] !== null) f.lleva[a] += Number.isFinite(suyo?.[a]) && suyo[a] > 0 ? suyo[a] : 0; // si uno juega con dos cuentas, se suman
+    sumar(f, suyo);
   }
   return { intento: Math.max(e.intento, cuentas.actual), aTiempo, conRecogidos: e.version >= 2, cuando: Date.parse(e.actualizado) || 0, filas };
+}
+
+/**
+ * Todos los intentos sumados: los acabados, que el servidor guarda uno por uno, y lo que se lleva del actual.
+ * Devuelve null si el servidor no ha mandado ninguno acabado: sería repetir la tabla del intento.
+ */
+export function totales(cuentas, e) {
+  if (!esObjeto(e?.anteriores)) return null;
+  // si se vuelve a contar desde 1, los de antes con un número más alto dejan de sumar
+  const intentos = new Map(Object.entries(e.anteriores).map(([n, j]) => [Number(n), j]).filter(([n, j]) => Number.isInteger(n) && n > 0 && n < cuentas.actual && esObjeto(j)));
+  if (!intentos.size) return null;
+  // el que acaba de terminar puede no estar aún entre los acabados: vale lo último que se supo de él
+  if (Number.isInteger(e.intento) && esObjeto(e.jugadores) && !intentos.has(e.intento)) intentos.set(e.intento, e.jugadores);
+  const { filas, de, sumar } = filasDe(cuentas), sinRecogidos = new Set();
+  for (const [n, jugadores] of intentos) for (const [nick, suyo] of Object.entries(jugadores)) {
+    sumar(de(nick), suyo);
+    if (suyo?.segundos > 0 && !('recogidos' in suyo)) sinRecogidos.add(n);
+  }
+  const acabados = [...intentos.keys()].filter(n => n < cuentas.actual), faltan = [];
+  for (let n = 1; n < cuentas.actual; n++) if (!intentos.has(n)) faltan.push(n);
+  const todos = Object.fromEntries(APARTADOS.map(a => [a, filas.reduce((s, f) => s + f.lleva[a], 0)]));
+  return { filas, todos, acabados: acabados.length, faltan, conRecogidos: e.version >= 2, sinRecogidos: [...sinRecogidos].sort((a, b) => a - b) };
 }
 
 /** Los intentos del último al primero, juntando los que no tienen ninguna muerte apuntada. */
