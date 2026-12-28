@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-28T14:47:10.617974Z",
+  "actualizado": "2026-12-28T14:54:54.542484Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -176,6 +176,17 @@
       "texto": "MRbarno was shot by Skeleton",
       "segundos": 467,
       "fecha": "2026-12-28T14:47:07.305Z"
+    },
+    {
+      "id": "s-1798469691183-miauipro",
+      "intento": 15,
+      "jugador": "miauipro",
+      "clave": "death.attack.explosion.player",
+      "quien": "minecraft:creeper",
+      "quienNombre": "Creeper",
+      "texto": "miauipro was blown up by Creeper",
+      "segundos": 456,
+      "fecha": "2026-12-28T14:54:51.183Z"
     }
   ]
 }
