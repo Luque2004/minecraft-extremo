@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-28T14:54:54.542484Z",
+  "actualizado": "2026-12-28T17:25:46.009913Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -187,6 +187,17 @@
       "texto": "miauipro was blown up by Creeper",
       "segundos": 456,
       "fecha": "2026-12-28T14:54:51.183Z"
+    },
+    {
+      "id": "s-1798478742648-MRbarno",
+      "intento": 16,
+      "jugador": "MRbarno",
+      "clave": "death.attack.fall",
+      "quien": "",
+      "quienNombre": "",
+      "texto": "MRbarno hit the ground too hard",
+      "segundos": 8421,
+      "fecha": "2026-12-28T17:25:42.648Z"
     }
   ]
 }
