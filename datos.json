@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-28T14:39:15.923023Z",
+  "actualizado": "2026-12-28T14:47:10.617974Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -165,6 +165,17 @@
       "texto": "miauipro was shot by Skeleton",
       "segundos": 521,
       "fecha": "2026-12-28T14:39:12.563Z"
+    },
+    {
+      "id": "s-1798469227305-MRbarno",
+      "intento": 14,
+      "jugador": "MRbarno",
+      "clave": "death.attack.arrow",
+      "quien": "minecraft:skeleton",
+      "quienNombre": "Skeleton",
+      "texto": "MRbarno was shot by Skeleton",
+      "segundos": 467,
+      "fecha": "2026-12-28T14:47:07.305Z"
     }
   ]
 }
