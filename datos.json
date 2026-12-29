@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-28T17:25:46.009913Z",
+  "actualizado": "2026-12-29T20:12:44.928803Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -198,6 +198,17 @@
       "texto": "MRbarno hit the ground too hard",
       "segundos": 8421,
       "fecha": "2026-12-28T17:25:42.648Z"
+    },
+    {
+      "id": "s-1798575161367-miauipro",
+      "intento": 17,
+      "jugador": "miauipro",
+      "clave": "death.attack.mob",
+      "quien": "minecraft:iron_golem",
+      "quienNombre": "Iron Golem",
+      "texto": "miauipro was slain by Iron Golem",
+      "segundos": 4455,
+      "fecha": "2026-12-29T20:12:41.367Z"
     }
   ]
 }
