@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-29T21:23:14.392818Z",
+  "actualizado": "2026-12-29T22:32:55.666039Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -231,6 +231,17 @@
       "texto": "miauipro was slain by Iron Golem",
       "segundos": 2975,
       "fecha": "2026-12-29T21:23:11.042Z"
+    },
+    {
+      "id": "s-1798583572294-MRbarno",
+      "intento": 20,
+      "jugador": "MRbarno",
+      "clave": "death.attack.mob",
+      "quien": "minecraft:spider",
+      "quienNombre": "Spider",
+      "texto": "MRbarno was slain by Spider",
+      "segundos": 4174,
+      "fecha": "2026-12-29T22:32:52.294Z"
     }
   ]
 }
