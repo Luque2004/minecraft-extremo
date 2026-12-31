@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-31T10:47:00.972113Z",
+  "actualizado": "2026-12-31T11:00:32.559437Z",
   "jugadores": [
     {
       "nombre": "Max",
@@ -253,6 +253,17 @@
       "texto": "MRbarno tried to swim in lava",
       "segundos": 18312,
       "fecha": "2026-12-31T10:46:57.721Z"
+    },
+    {
+      "id": "s-1798714829241-MRbarno",
+      "intento": 21,
+      "jugador": "MRbarno",
+      "clave": "death.attack.lava",
+      "quien": "",
+      "quienNombre": "",
+      "texto": "MRbarno tried to swim in lava",
+      "segundos": 18501,
+      "fecha": "2026-12-31T11:00:29.241Z"
     }
   ]
 }
